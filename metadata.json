@@ -1,0 +1,6 @@
+{
+  "name": "Arrow Escape – Logic Puzzle Game",
+  "description": "Clear the board by sliding arrows along open paths in Arrow Escape. Play 120+ handcrafted logic levels, daily challenges, and random puzzles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

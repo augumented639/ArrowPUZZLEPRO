@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy – Arrow Escape</title>
+    <meta
+      name="description"
+      content="Privacy policy for Arrow Escape. Learn how your game progress is stored locally in your browser without accounts or tracking."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Privacy Policy – Arrow Escape" />
+    <meta
+      property="og:description"
+      content="Privacy policy for Arrow Escape. Game progress is stored locally on your device."
+    />
+    <link rel="icon" href="./favicon.ico" sizes="any" />
+    <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('arrow_escape_save_v1');
+          var theme = raw && JSON.parse(raw).settings && JSON.parse(raw).settings.theme;
+          if (theme === 'dark' || (!theme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body class="doc-body">
+    <div class="doc-wrap">
+      <nav class="doc-nav" aria-label="Primary">
+        <a href="./index.html" class="doc-brand">
+          <img src="./assets/logo.svg" alt="" width="30" height="30" />
+          <span>ARROW ESCAPE</span>
+        </a>
+        <a href="./index.html" class="btn-primary btn-sm">
+          Play Game
+        </a>
+      </nav>
+
+      <article class="doc-content">
+        <h1>Privacy Policy</h1>
+        <p class="doc-lead">
+          Last updated: December 2026. Arrow Escape is designed to be played privately without registration, accounts, or server-side tracking.
+        </p>
+
+        <h2>1. Information We Collect</h2>
+        <p>
+          Arrow Escape does not require you to create an account and does not collect personal information such as your name, email address, phone number, or payment details.
+        </p>
+
+        <h2>2. Local Browser Storage</h2>
+        <p>
+          To remember your unlocked levels, star ratings, best completion times, daily challenge status, winning streak, and preferences (theme, sound effects, and music), the game saves a small JSON record directly in your browser's <code>localStorage</code>. This data stays on your device and is never transmitted to our servers. You can erase it at any time from the in-game <strong>Settings</strong> menu or by clearing your browser's site data.
+        </p>
+
+        <h2>3. Advertising &amp; Third-Party Services</h2>
+        <p>
+          By default, Arrow Escape contains no active third-party advertisements or analytics scripts. If the site operator enables optional advertising integrations in the future (such as Google AdSense), those third-party providers may use cookies or similar technologies in accordance with their own privacy policies and applicable consent laws.
+        </p>
+
+        <h2>4. External Fonts</h2>
+        <p>
+          The site optionally loads typefaces (Outfit and Plus Jakarta Sans) from Google Fonts to enhance readability. If you block third-party font requests or play offline, the game falls back smoothly to your device's built-in system fonts.
+        </p>
+
+        <h2>5. Children's Privacy</h2>
+        <p>
+          Arrow Escape is suitable for general audiences and does not knowingly collect personal data from children under 13 (or the applicable age of digital consent in your jurisdiction).
+        </p>
+
+        <h2>6. Changes &amp; Contact</h2>
+        <p>
+          We may update this policy if new features are added to the site. Any changes will be posted on this page with an updated revision date. For privacy questions regarding this domain, please contact the site administrator via your website's contact email.
+        </p>
+      </article>
+
+      <footer class="doc-footer">
+        <span>Arrow Escape</span>
+        <div>
+          <a href="./index.html">Home</a>
+          <span class="sep" aria-hidden="true">·</span>
+          <a href="./how-to-play.html">How to Play</a>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

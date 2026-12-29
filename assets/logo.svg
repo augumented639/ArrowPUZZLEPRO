@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <rect width="128" height="128" rx="28" fill="#0F172A"/>
+  <!-- Top-left: Up (Cobalt) -->
+  <rect x="18" y="18" width="42" height="42" rx="11" fill="#2563EB"/>
+  <path d="M39 48V30M39 30L31.5 37.5M39 30L46.5 37.5" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Top-right: Right (Teal) -->
+  <rect x="68" y="18" width="42" height="42" rx="11" fill="#0D9488"/>
+  <path d="M80 39H98M98 39L90.5 31.5M98 39L90.5 46.5" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bottom-left: Left (Rose) -->
+  <rect x="18" y="68" width="42" height="42" rx="11" fill="#E11D48"/>
+  <path d="M48 89H30M30 89L37.5 81.5M30 89L37.5 96.5" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bottom-right: Down (Amber) -->
+  <rect x="68" y="68" width="42" height="42" rx="11" fill="#F59E0B"/>
+  <path d="M89 80V98M89 98L81.5 90.5M89 98L96.5 90.5" stroke="#0F172A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

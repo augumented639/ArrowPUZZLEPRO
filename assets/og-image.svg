@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0F172A"/>
+      <stop offset="1" stop-color="#1E293B"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <!-- Subtle decorative 4x4 emblem on right -->
+  <g transform="translate(760, 145)">
+    <rect x="0" y="0" width="340" height="340" rx="44" fill="#0B1120" stroke="#334155" stroke-width="2"/>
+    <rect x="30" y="30" width="128" height="128" rx="26" fill="#2563EB"/>
+    <path d="M94 122V66M94 66L70 90M94 66L118 90" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="182" y="30" width="128" height="128" rx="26" fill="#0D9488"/>
+    <path d="M218 94H274M274 94L250 70M274 94L250 118" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="30" y="182" width="128" height="128" rx="26" fill="#E11D48"/>
+    <path d="M122 246H66M66 246L90 222M66 246L90 270" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="182" y="182" width="128" height="128" rx="26" fill="#F59E0B"/>
+    <path d="M246 218V274M246 274L222 250M246 274L270 250" stroke="#0F172A" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Title -->
+  <text x="104" y="290" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="84" font-weight="800" letter-spacing="-2">ARROW</text>
+  <text x="104" y="376" fill="#38BDF8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="84" font-weight="800" letter-spacing="-2">ESCAPE</text>
+  <text x="104" y="438" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="28" font-weight="500">120+ Logic Puzzles · Daily Challenge · Free in Browser</text>
+</svg>

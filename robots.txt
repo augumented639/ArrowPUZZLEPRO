@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Replace https://example.com with your custom domain before uploading
+Sitemap: https://example.com/sitemap.xml

@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#F1F5F9" />
+
+    <title>Arrow Escape – Logic Puzzle Game</title>
+    <meta
+      name="description"
+      content="Clear the board by sliding arrows along open paths in Arrow Escape. Play 120+ handcrafted logic levels, daily challenges, and random puzzles."
+    />
+    <meta name="keywords" content="arrow escape, arrow puzzle game, logic puzzle, brain teaser, html5 puzzle game, free browser game" />
+    <link rel="canonical" href="https://example.com/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Arrow Escape" />
+    <meta property="og:title" content="Arrow Escape – Logic Puzzle Game" />
+    <meta
+      property="og:description"
+      content="Clear the board by sliding arrows along open paths in Arrow Escape. Play 120+ handcrafted logic levels, daily challenges, and random puzzles."
+    />
+    <meta property="og:url" content="https://example.com/" />
+    <meta property="og:image" content="./assets/og-image.svg" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Arrow Escape – Logic Puzzle Game" />
+    <meta
+      name="twitter:description"
+      content="Clear the board by sliding arrows along open paths in Arrow Escape. Play 120+ handcrafted logic levels, daily challenges, and random puzzles."
+    />
+    <meta name="twitter:image" content="./assets/og-image.svg" />
+
+    <!-- Icons -->
+    <link rel="icon" href="./favicon.ico" sizes="any" />
+    <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./assets/logo.svg" />
+
+    <!-- Progressive-enhancement typography (falls back cleanly to system-ui offline) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent theme flash before first paint -->
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('arrow_escape_save_v1');
+          var theme = raw && JSON.parse(raw).settings && JSON.parse(raw).settings.theme;
+          if (theme === 'dark' || (!theme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="stylesheet" href="./css/style.css" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "Arrow Escape",
+        "genre": ["Puzzle", "Logic", "Casual"],
+        "playMode": "SinglePlayer",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "All",
+        "description": "Clear the board by sliding arrows along open paths in Arrow Escape. Play 120+ logic levels, daily challenges, and random puzzles directly in your browser.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+  </head>
+  <body class="game-body" data-state="title">
+    <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+    <!-- ── TITLE SCREEN ──────────────────────────────────────────────── -->
+    <main id="screen-title" class="screen title-screen" aria-label="Arrow Escape main menu">
+      <div class="title-top-utils">
+        <button id="btn-title-howto" type="button" class="btn-ghost" aria-label="How to Play">
+          How to Play
+        </button>
+        <button id="btn-title-settings" type="button" class="icon-btn" aria-label="Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" />
+          </svg>
+        </button>
+      </div>
+
+      <section class="title-stage">
+        <div class="title-copy">
+          <div class="brand-lockup">
+            <svg class="brand-emblem" viewBox="0 0 128 128" fill="none" aria-hidden="true">
+              <rect width="128" height="128" rx="28" fill="#0F172A" />
+              <rect x="18" y="18" width="42" height="42" rx="11" fill="#2563EB" />
+              <path d="M39 48V30M39 30L31.5 37.5M39 30L46.5 37.5" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="68" y="18" width="42" height="42" rx="11" fill="#0D9488" />
+              <path d="M80 39H98M98 39L90.5 31.5M98 39L90.5 46.5" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="18" y="68" width="42" height="42" rx="11" fill="#E11D48" />
+              <path d="M48 89H30M30 89L37.5 81.5M30 89L37.5 96.5" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="68" y="68" width="42" height="42" rx="11" fill="#F59E0B" />
+              <path d="M89 80V98M89 98L81.5 90.5M89 98L96.5 90.5" stroke="#0F172A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <h1 class="brand-title">ARROW <br />ESCAPE</h1>
+          </div>
+
+          <div id="title-stats" class="title-stats" aria-live="polite"></div>
+
+          <div class="title-actions">
+            <button id="btn-play" type="button" class="btn-primary" data-start="true">Play</button>
+            <div class="title-secondary-row">
+              <button id="btn-daily" type="button" class="btn-secondary">
+                <svg id="daily-done-mark" class="daily-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" hidden aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>Daily</span>
+              </button>
+              <button id="btn-levels" type="button" class="btn-secondary">Levels</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="title-showcase" aria-label="Interactive preview puzzle">
+          <div class="preview-tray">
+            <div id="title-preview-board" class="preview-board"></div>
+          </div>
+          <p class="preview-caption">Tap an unblocked arrow to test</p>
+        </div>
+      </section>
+
+      <div class="title-bottom-bar">
+        <p class="control-hint">Arrows Move · Enter Remove · Z Undo · H Hint · P Pause</p>
+        <nav class="legal-links" aria-label="Information">
+          <a href="./how-to-play.html">Guide</a>
+          <span class="sep" aria-hidden="true">·</span>
+          <a href="./privacy.html">Privacy</a>
+        </nav>
+      </div>
+    </main>
+
+    <!-- ── LEVEL SELECTION SCREEN ────────────────────────────────────── -->
+    <section id="screen-levels" class="screen levels-screen" aria-label="Level selection">
+      <div class="levels-header">
+        <div class="levels-header-left">
+          <button id="btn-levels-back" type="button" class="icon-btn" aria-label="Back to home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5M12 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <div>
+            <h2 class="levels-title">Select Level</h2>
+            <div id="levels-summary" class="levels-summary"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="levels-controls">
+        <div class="segmented" role="tablist" aria-label="Difficulty">
+          <button type="button" role="tab" class="seg-btn is-active" data-diff-tab="easy" aria-selected="true">Easy</button>
+          <button type="button" role="tab" class="seg-btn" data-diff-tab="medium" aria-selected="false">Medium</button>
+          <button type="button" role="tab" class="seg-btn" data-diff-tab="hard" aria-selected="false">Hard</button>
+          <button type="button" role="tab" class="seg-btn" data-diff-tab="expert" aria-selected="false">Expert</button>
+        </div>
+        <button id="btn-random-level" type="button" class="btn-secondary">Random Easy</button>
+      </div>
+
+      <div class="levels-scroll">
+        <div id="levels-grid" class="levels-grid" role="group" aria-label="Levels"></div>
+      </div>
+    </section>
+
+    <!-- ── GAMEPLAY SCREEN ───────────────────────────────────────────── -->
+    <section id="screen-game" class="screen game-screen" aria-label="Gameplay">
+      <div class="hud-bar">
+        <div class="hud-left">
+          <button id="btn-home" type="button" class="icon-btn" aria-label="Home" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10.5L12 3l9 7.5" />
+              <path d="M5.5 9.5V20h13V9.5" />
+            </svg>
+          </button>
+          <div class="hud-level-meta">
+            <span id="hud-level-title" class="hud-level-title">Level 1</span>
+            <span id="hud-level-sub" class="hud-level-sub">Easy</span>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div class="hud-metric">
+            <div id="hud-lives" class="hud-lives" role="status" aria-label="Lives"></div>
+            <span class="hud-metric-label">Lives</span>
+          </div>
+          <div class="hud-metric">
+            <span id="hud-moves" class="hud-metric-val">0</span>
+            <span class="hud-metric-label">Moves</span>
+          </div>
+          <div class="hud-metric">
+            <span id="hud-time" class="hud-metric-val">00:00</span>
+            <span class="hud-metric-label">Time</span>
+          </div>
+          <div class="hud-metric hud-metric-remaining">
+            <span id="hud-remaining" class="hud-metric-val">0</span>
+            <span class="hud-metric-label">Left</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-mute" type="button" class="icon-btn" aria-label="Mute sound effects" aria-pressed="false" tabindex="-1">
+            <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 010 7.07" />
+              <path d="M19.07 4.93a10 10 0 010 14.14" />
+            </svg>
+            <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+          </button>
+          <button id="btn-pause" type="button" class="icon-btn" aria-label="Pause game" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <rect x="6" y="4" width="4" height="16" rx="1.2" />
+              <rect x="14" y="4" width="4" height="16" rx="1.2" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="board-stage" class="board-stage">
+        <div id="board-toast" class="board-toast" role="status" aria-live="polite"></div>
+        <div id="board-tray" class="board-tray">
+          <div id="game-board" class="game-board" role="group" aria-label="Arrow puzzle board" data-testid="puzzle-board"></div>
+        </div>
+      </div>
+
+      <div class="action-dock" role="toolbar" aria-label="Game controls">
+        <button id="btn-undo" type="button" class="dock-btn" aria-label="Undo last move" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 14L4 9l5-5" />
+            <path d="M20 20v-7a4 4 0 00-4-4H4" />
+          </svg>
+          <span>Undo</span>
+          <span class="key-cap" aria-hidden="true">Z</span>
+        </button>
+        <button id="btn-hint" type="button" class="dock-btn" aria-label="Show hint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18h6M10 22h4" />
+            <path d="M12 2a7 7 0 00-4 12.74V17h8v-2.26A7 7 0 0012 2z" />
+          </svg>
+          <span>Hint</span>
+          <span class="key-cap" aria-hidden="true">H</span>
+        </button>
+        <button id="btn-restart" type="button" class="dock-btn" aria-label="Restart level">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 103-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          <span>Restart</span>
+          <span class="key-cap" aria-hidden="true">R</span>
+        </button>
+      </div>
+
+      <!-- Optional advertising slot (hidden until window.ArrowEscapeAds.enabled = true) -->
+      <div id="ad-slot-banner" class="ad-slot" data-ad-slot="bottom-banner" hidden aria-hidden="true"></div>
+    </section>
+
+    <!-- ── PAUSE MODAL ───────────────────────────────────────────────── -->
+    <div id="modal-pause" class="overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="modal-card modal-center">
+        <div>
+          <h2 id="pause-title" class="modal-title">Paused</h2>
+          <p id="pause-meta" class="modal-sub tabular"></p>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-resume" type="button" class="btn-primary">Resume</button>
+          <button id="btn-pause-restart" type="button" class="btn-secondary">Restart Level</button>
+          <div class="modal-actions-row">
+            <button id="btn-pause-settings" type="button" class="btn-secondary">Settings</button>
+            <button id="btn-pause-home" type="button" class="btn-secondary">Home</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── VICTORY / GAME OVER MODAL ─────────────────────────────────── -->
+    <div id="modal-result" class="overlay" role="dialog" aria-modal="true" aria-labelledby="result-heading">
+      <div class="modal-card modal-center">
+        <div id="result-stars" class="result-stars" role="img" aria-label="Stars earned"></div>
+        <div>
+          <h2 id="result-heading" class="modal-title">Level Complete</h2>
+          <p id="result-note" class="modal-sub"></p>
+        </div>
+        <div class="result-stats">
+          <div class="result-stat">
+            <span id="result-stat-1-value" class="result-stat-val">0</span>
+            <span id="result-stat-1-label" class="result-stat-label">Moves</span>
+          </div>
+          <div class="result-stat">
+            <span id="result-stat-2-value" class="result-stat-val">00:00</span>
+            <span id="result-stat-2-label" class="result-stat-label">Time</span>
+          </div>
+          <div class="result-stat">
+            <span id="result-stat-3-value" class="result-stat-val">0</span>
+            <span id="result-stat-3-label" class="result-stat-label">Streak</span>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-result-primary" type="button" class="btn-primary" data-start="true">Next Level</button>
+          <div class="modal-actions-row">
+            <button id="btn-result-replay" type="button" class="btn-secondary">Replay</button>
+            <button id="btn-result-home" type="button" class="btn-secondary">Home</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SETTINGS DIALOG ───────────────────────────────────────────── -->
+    <div id="modal-settings" class="overlay is-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2 id="settings-title" class="modal-title">Settings</h2>
+          <button id="btn-settings-close" type="button" class="icon-btn" aria-label="Close settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Sound Effects</div>
+            <div class="setting-desc">Clicks, slides, and chimes</div>
+          </div>
+          <button id="toggle-sfx" type="button" class="switch" role="switch" aria-checked="true" aria-label="Toggle sound effects"></button>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Background Music</div>
+            <div class="setting-desc">Soft ambient synth loop</div>
+          </div>
+          <button id="toggle-music" type="button" class="switch" role="switch" aria-checked="false" aria-label="Toggle background music"></button>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Theme</div>
+            <div class="setting-desc">Choose light or dark</div>
+          </div>
+          <div class="segmented" role="group" aria-label="Color theme">
+            <button type="button" class="seg-btn is-active" data-theme-choice="light" aria-pressed="true">Light</button>
+            <button type="button" class="seg-btn" data-theme-choice="dark" aria-pressed="false">Dark</button>
+          </div>
+        </div>
+
+        <div class="setting-divider"></div>
+
+        <div>
+          <button id="btn-reset-progress" type="button" class="btn-ghost btn-reset-link">
+            Reset saved progress
+          </button>
+          <div id="reset-confirm-row" class="reset-confirm" hidden>
+            <span>Clear all levels &amp; stars?</span>
+            <div class="reset-confirm-btns">
+              <button id="btn-reset-cancel" type="button" class="btn-ghost">Cancel</button>
+              <button id="btn-reset-confirm" type="button" class="btn-danger">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── HOW TO PLAY DIALOG ────────────────────────────────────────── -->
+    <div id="modal-howto" class="overlay is-dialog" role="dialog" aria-modal="true" aria-labelledby="howto-title" hidden>
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2 id="howto-title" class="modal-title">How to Play</h2>
+          <button id="btn-howto-close" type="button" class="icon-btn" aria-label="Close how to play">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <ol class="howto-list">
+          <li>
+            <span class="howto-num" aria-hidden="true">1</span>
+            <span><strong>Find an open path.</strong> Each tile can only leave the board in the direction its arrow points.</span>
+          </li>
+          <li>
+            <span class="howto-num" aria-hidden="true">2</span>
+            <span><strong>Tap or click to escape.</strong> If nothing blocks its path to the edge, the arrow slides off cleanly.</span>
+          </li>
+          <li>
+            <span class="howto-num" aria-hidden="true">3</span>
+            <span><strong>Avoid blocked tiles.</strong> Tapping a blocked arrow bumps it and costs one life. Clear blocking arrows first.</span>
+          </li>
+          <li>
+            <span class="howto-num" aria-hidden="true">4</span>
+            <span><strong>Earn 3 stars.</strong> Clear the entire board with zero mistakes and zero hints for a perfect rating.</span>
+          </li>
+        </ol>
+
+        <div class="modal-actions">
+          <button id="btn-howto-gotit" type="button" class="btn-primary">Got It</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Optional interstitial ad mount point -->
+    <div id="ad-slot-interstitial" class="ad-slot" data-ad-slot="interstitial" hidden aria-hidden="true"></div>
+
+    <!-- Vanilla JS modules (classic deferred scripts for universal static hosting) -->
+    <script defer src="./js/levels.js"></script>
+    <script defer src="./js/storage.js"></script>
+    <script defer src="./js/sound.js"></script>
+    <script defer src="./js/game.js"></script>
+  </body>
+</html>
